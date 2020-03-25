@@ -15,11 +15,18 @@ react-router 是对你前端路由的管理配置.
 
 #### <font color='#ef0522'>注意</font>
 
-我用的是目前的最新版的`react-router`,网上许多都是以前的版本,现在的版本对以前版本兼容性并不是很好,注意到有关`react-router`标签组件的都转移到`react-router-dom`里,因为路由可以通过配置对象来配置或者通过标签来配置,以下是我所用的版本:
+React项目的可用的路由库是`React-Router`,当然这也是官方支持的。它也分为：
+
+- react-router 核心组件
+
+- react-router-dom 应用于浏览器端的路由库（单独使用包含了react-router的核心部分）
+
+- react-router-native 应用于native端的路由
+
+我用的web端路由库:
 
 ```json
 {
-    "react-router": "^5.1.2",
 	"react-router-dom": "^5.1.2"
 }
 ```
@@ -29,7 +36,7 @@ react-router 是对你前端路由的管理配置.
 #### 安装
 
 ```shell
-npm install --save react-router react-router-dom
+npm install --save react-router-dom
 ```
 
 #### 简单使用
@@ -158,9 +165,11 @@ The common low-level interface for all router components. Typically apps will us
 - `<NativeRouter>`
 - `<StaticRouter>`
 
+这里我们只讲前两种.
+
 ##### BrowseRouter
 
-就是我们常见的url.
+就是我们常见的url,history模式.
 
 你可能也注意到了我们之前用得都是这个 Router,它得路径就是斜杠加路径完事.
 
@@ -169,11 +178,137 @@ The common low-level interface for all router components. Typically apps will us
 ```json
 {
     basename: '根路径',
-    forceRefresh: '是否刷新'
+    forceRefresh: '是否刷新',
 }
 ```
 
+```js
+import React from 'react';
+import { BrowserRouter, Route, Link } from 'react-router-dom';
+import About from './About';
 
+export default function App() {
+  return (
+    <BrowserRouter basename='/browser'>
+      <nav>
+        <Link to='/about'>to about</Link>
+      </nav>
+      <Route path='/about' component={About} />
+    </BrowserRouter>
+  );
+}
+```
+
+此时设置的根路径是:/browser,
+
+![react-router-3](react-router/assets/react-router-3-1585059032007.gif)
+
+##### HashRouter
+
+这种Router模式是hash模式.不像之前直接后面跟斜杠路径,而是hash值.
+
+配置项:
+
+```json
+{
+    basename: '根路径',
+    hashType: '有三种选择:slash(default),noslash,hashbang'
+}
+```
+
+示例: 默认 hashType
+
+```js
+import React from 'react';
+import { HashRouter, Link, Route } from 'react-router-dom';
+import About from './About';
+
+export default function App() {
+  return (
+    <HashRouter basename='/root'>
+      <nav>
+        <Link to='/about'>to about</Link>
+      </nav>
+      <Route exact path='/about' component={About} />
+    </HashRouter>
+  );
+}
+```
+
+默认 hashType模式 slash.
+
+![react-router-hash-root](react-router/assets/react-router-hash-root.gif)
+
+示例: noslash
+
+![react-router-hash-root-2](react-router/assets/react-router-hash-root-2.gif)
+
+两种类型区别就在于多了一个斜杠.
+
+#### Route
+
+The Route component is perhaps the most important component in React Router to understand and learn to use well. Its most basic responsibility is to render some UI when its `path` matches the current URL.
+
+必须与Router一起使用,然后会在Router里去匹配地址,找到Route.
+
+从之前例子中我们可以看出来,Route相当于二级路径.
+
+##### props
+
+对于Route的props有:
+
+- match
+- location
+- history
+
+首先match是有关路径上的参数:
+
+```js
+import React from 'react';
+import { BrowserRouter as Router, Route } from 'react-router-dom';
+import User from './User';
+
+export default function App(props) {
+  return (
+    <Router>
+      <Route path='/user/:username' component={User} />
+    </Router>
+  );
+}
+```
+
+```js
+import React from 'react';
+
+export default function User(props) {
+  return (
+    <h2>hello {props.match.params.username}</h2>
+  );
+}
+```
+
+![1585065479312](react-router/assets/1585065479312.png)
+
+其他信息:
+
+![1585065659370](react-router/assets/1585065659370.png)
+
+至于history,就是提供了历史前进后退得函数.
+
+![1585065716751](react-router/assets/1585065716751.png)
+
+##### exact属性
+
+路径匹配的严格程度.
+
+|  path  | location.pathname |  exact  | matches? |
+| :----: | :---------------: | :-----: | :------: |
+| `/one` |    `/one/two`     | `true`  |    no    |
+| `/one` |    `/one/two`     | `false` |   yes    |
+
+##### **sensitive属性**
+
+表示是否大小写敏感.
 
 #### Switch
 
@@ -228,3 +363,22 @@ export default function App() {
 结果会是这样,只会渲染第一个:
 
 ![1584988002294](react-router/assets/1584988002294.png)
+
+### Hook 钩子
+
+react-router-dom 中提供了一些方法.
+
+- useHistory
+- useLocation
+- useParams
+- useRouteMatch
+
+这些可以获取其对象,其实也可以通过props获取到.
+
+示例:
+
+```js
+import { useHistory } from 'react-router-dom';
+const history = useHistory();
+```
+
