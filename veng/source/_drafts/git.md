@@ -69,7 +69,7 @@ git reset --hard 你的版本号
 
 ### remote
 
-#### 与远程分支建立关联
+#### 与远程仓库建立关联
 
 ```shell
 git remote add origin git@github.com:xxxx/xxx.git
@@ -84,7 +84,7 @@ git push -u origin master
 git push
 ```
 
-#### 解除与远程分支的关联
+#### 解除与远程仓库的关联
 
 ```shell
 git remote remove origin
@@ -94,5 +94,7 @@ git remote remove origin
 
 ```shell
 git push origin <localBranchName>:<remoteBranchName>
+# 如果远程分支与本地分支名字一样,则写一个就行
+git push origin <branchName>
 ```
 
