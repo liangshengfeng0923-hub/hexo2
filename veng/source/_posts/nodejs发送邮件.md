@@ -58,9 +58,9 @@ const transporter = nodemailer.createTransport({
 
 在邮箱设置，账户下：
 
-![1584014965065](nodejs-发送邮件/assets/1584014965065.png)
+![1584014965065](nodejs发送邮件/assets/1584014965065.png)
 
-![1584014989755](nodejs-发送邮件/assets/1584014989755.png)
+![1584014989755](nodejs发送邮件/assets/1584014989755.png)
 
 然后把 SMTP 服务打开，我们用的该服务，然后点击生成授权码生成。
 

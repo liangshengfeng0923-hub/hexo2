@@ -13,8 +13,8 @@ timezone: "Asia/Shanghai"
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com/child' and root as '/child/'
-url: http://veng.gitee.io/javascriptdemo
-root: /javascriptdemo
+url: http://veng.gitee.io/hexo
+root: /hexo
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -101,5 +101,5 @@ deploy:
   type: git
   repo:
     gitee:
-      url: https://gitee.com/Veng/JavaScriptDemo.git
-      branch: hexo
+      url: https://gitee.com/Veng/hexo.git
+      branch: gh-pages
