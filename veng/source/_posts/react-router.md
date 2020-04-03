@@ -1,11 +1,13 @@
 ---
 title: react-router
 category:
-- 前端
+  - 前端
 tags:
-- react
-- react-router
+  - react
+  - react-router
+date: 2020-04-03 16:02:07
 ---
+
 
 ## react-router
 
@@ -296,6 +298,12 @@ export default function User(props) {
 至于history,就是提供了历史前进后退得函数.
 
 ![1585065716751](react-router/assets/1585065716751.png)
+
+- `push(path, [state])` - 跳转到指定路径
+- `replace(path, [state])` - 直接替换路径
+- `go(n)` - 历史前进几步
+- `goBack()` - 历史后退几步
+- `goForward()` - 相当于 go(1).
 
 ##### exact属性
 
