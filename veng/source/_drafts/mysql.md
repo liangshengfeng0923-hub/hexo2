@@ -30,7 +30,7 @@ alter table [database.]table_name modify column_name column_type;
 
 示例：修改字符串长度
 
-![1584093057251](assets/1584093057251.png)
+![1584093057251](mysql/assets/1584093057251.png)
 
 #### 修改列名以及类型
 
