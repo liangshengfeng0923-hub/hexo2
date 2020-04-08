@@ -15,7 +15,7 @@ subNav:
   #rss: "#"
   #zhihu: "#"
   #qq: "img/2434387555.jpg"
-  weixin: "img/weixin_me.jpg"
+  weixin: /img/weixin_me.jpg
   #weibo: "#"
   #douban: "#"
   #segmentfault: "#"
