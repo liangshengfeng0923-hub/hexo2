@@ -22,7 +22,7 @@ create table [database_name.]table_name (column_name column_type ,...,primary ke
 ```sql
 select column_name,...  from [database_name.]table_name;
 ```
-
+<!-- more -->
 #### 查询某表全部列数据
 
 ```sql

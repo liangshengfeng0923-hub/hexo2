@@ -18,7 +18,7 @@ date: 2020-04-02 19:07:50
 ```shell
 curl -L https://get.daocloud.io/docker/compose/releases/download/1.25.0/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
 ```
-
+<!-- more -->
 然后再赋予执行权限:
 
 ```shell

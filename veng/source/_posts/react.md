@@ -20,6 +20,7 @@ npx create-react-app my-app
 
 > 注意：`Node >= 8.10` 和 `npm >= 5.6`,`npx`是 [npm 5.2+ 附带的 package 运行工具](https://medium.com/@maybekatz/introducing-npx-an-npm-package-runner-55f7d4bd282b)。
 
+<!-- more -->
 参数说明： 
 
 `my-app`: 指的是项目路径，比如想在当前目录创建项目，则`npx create-react-app .` 

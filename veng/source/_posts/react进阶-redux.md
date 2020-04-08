@@ -15,7 +15,7 @@ tags:
 `Redux`，一种新型的前端“架构模式”。经常和 `React.js` 一并提出，你要用 `React.js` 基本都要伴随着 `Redux` 和 `React.js` 结合的库 `React-redux`。
 
 > 要注意的是，`Redux `和 `React-redux` 并不是同一个东西。`Redux `是一种架构模式（Flux 架构的一种变种），它不关注你到底用什么库，你可以把它应用到 `React `和 `Vue`，甚至跟 `jQuery `结合都没有问题。而 `React-redux` 就是把 `Redux `这种架构模式和 `React.js` 结合起来的一个库，就是 `Redux `架构在 `React.js` 中的体现。
-
+<!-- more -->
 #### 安装`redux`和 `react-redux`
 
 ```shell

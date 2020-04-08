@@ -24,7 +24,7 @@ React项目的可用的路由库是`React-Router`,当然这也是官方支持的
 - react-router-dom 应用于浏览器端的路由库（单独使用包含了react-router的核心部分）
 
 - react-router-native 应用于native端的路由
-
+<!-- more -->
 我用的web端路由库:
 
 ```json

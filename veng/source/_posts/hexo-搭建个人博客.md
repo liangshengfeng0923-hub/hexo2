@@ -14,7 +14,7 @@ date: 2020-03-19 02:25:15
 ### 开始
 
 [hexo](<https://hexo.io/zh-cn/>)是快速、简洁且高效的博客框架.我之前都是使用了`gitbook+git+typora+github`,现在使用了一段`hexo`,发现也不错,与之前的相比界面主题上显得比`hexo`要好看的多.
-
+<!-- more -->
 两者对比:
 
 `gitbook`:
