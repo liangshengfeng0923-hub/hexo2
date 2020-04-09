@@ -159,4 +159,4 @@ npm install https://github.com/Veng0923/hexo-asset-image.git
 
 这个是要部署到`github`或者`gitee`上才会生效,我用的并不是相对地址.
 
-[我的个人博客地址](<http://veng.gitee.io/javascriptdemo>).
+[我的个人博客地址](<http://veng.gitee.io/hexo>).
