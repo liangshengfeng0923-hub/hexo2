@@ -37,6 +37,16 @@ select * from [database_name.]table_name;
 update [database_name.]table_name set column_name=new_value,... [where clause]
 ```
 
+### delete 指令
+
+#### 删除表中符合条件的数据
+
+```sql
+delete from [database_name.]table_name [where clause]
+```
+
+> 如果没有指定条件[where clause],那么表中所有的数据都会删除.
+
 ### alter 指令
 
 #### 修改列的类型
